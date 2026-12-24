@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Outfit', system-ui, sans-serif;
+    touch-action: manipulation;
+  }
+}
+
+.comic-text {
+  font-family: 'Bangers', Impact, sans-serif;
+  letter-spacing: 0.06em;
+  text-shadow:
+    -2px -2px 0 #140b18,
+    2px -2px 0 #140b18,
+    -2px 2px 0 #140b18,
+    2px 2px 0 #140b18,
+    4px 5px 0 rgba(0, 0, 0, 0.55);
+}
+
+.comic-panel {
+  border: 3px solid #140b18;
+  box-shadow: 5px 5px 0 #140b18;
+}
+
+.comic-btn {
+  border: 3px solid #140b18;
+  box-shadow: 4px 4px 0 #140b18;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.comic-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #140b18;
+}
+
+.comic-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #140b18;
+}
+
+/* Custom subtle scrollbars for mobile / small viewports */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes speedLine {
+  0% { opacity: 0; transform: scaleX(0.3) translateX(0); }
+  40% { opacity: 0.9; }
+  100% { opacity: 0; transform: scaleX(1.6) translateX(200px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+.speed-overlay {
+  background: radial-gradient(circle at center, transparent 48%, rgba(56, 189, 248, 0.22) 82%, rgba(251, 146, 60, 0.32) 100%);
+}
